@@ -2,6 +2,7 @@ import {formatAsHex} from "../model/helpers.ts";
 import {ChangeEvent} from "react";
 import {useAppDispatch, useAppSelector} from "../../../app/store.ts";
 import {changeGalaxyId, changeW0, changeW1, changeW2, switchToClassicSeed, switchToRandomSeed} from "../state/galaxySlice.ts";
+import "./SeedForm.css";
 
 function parseHexSeed(value: string): number | null {
   const trimmed = value.trim();

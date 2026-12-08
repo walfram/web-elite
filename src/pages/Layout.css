@@ -1,22 +1,3 @@
-.seed-form {
-  background: #f2f2f2;
-  border-bottom: 1px solid #ccc;
-  padding: 1rem clamp(1rem, 3vw, 2rem);
-}
-
 .layout-main {
   padding: clamp(1rem, 3vw, 2rem);
-}
-
-.seed-form > div {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.seed-form > div > div {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
 }
