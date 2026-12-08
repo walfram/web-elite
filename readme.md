@@ -60,7 +60,7 @@ npm run preview  # Preview the production build locally
 
 The galaxy-generation and data-domain logic is covered by unit tests. The planet modal, Galaxy 1–8 selection, seed validation, and explicit market fluctuation parameter are implemented.
 
-The project build, lint, and unit-test suite pass. Remaining enhancement ideas and implementation history are tracked in [FIX_PLAN.md](FIX_PLAN.md).
+The project build, lint, and unit-test suite pass. 
 
 ## Testing
 
