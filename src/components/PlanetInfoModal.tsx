@@ -2,7 +2,7 @@ import {Planet} from "../galaxy/classic-elite.tsx";
 import PlanetInfoGeneral from "./PlanetInfoGeneral.tsx";
 import PlanetInfoEquipment from "./PlanetInfoEquipment.tsx";
 import PlanetInfoMarket from "./PlanetInfoMarket.tsx";
-import {useEffect, useState} from "react";
+import {useEffect} from "react";
 
 export type ActiveTab = "general" | "market" | "equipment";
 
@@ -10,15 +10,10 @@ type PlanetInfoModalProps = {
   planet: Planet;
   callback: () => void;
   activeTab: ActiveTab;
+  onTabChange: (tab: ActiveTab) => void;
 };
 
-export default function PlanetInfoModal({planet, callback, activeTab}: PlanetInfoModalProps) {
-  const [tab, setTab] = useState<ActiveTab>(activeTab);
-
-  useEffect(() => {
-    setTab(activeTab);
-  }, [activeTab]);
-
+export default function PlanetInfoModal({planet, callback, activeTab, onTabChange}: PlanetInfoModalProps) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -41,14 +36,14 @@ export default function PlanetInfoModal({planet, callback, activeTab}: PlanetInf
         </div>
 
         <div className="planet-modal-tabs" role="tablist" aria-label="Planet information">
-          <button type="button" role="tab" aria-selected={tab === "general"} onClick={() => setTab("general")}>General</button>
-          <button type="button" role="tab" aria-selected={tab === "market"} onClick={() => setTab("market")}>Market</button>
-          <button type="button" role="tab" aria-selected={tab === "equipment"} onClick={() => setTab("equipment")}>Equipment</button>
+          <button type="button" role="tab" aria-selected={activeTab === "general"} onClick={() => onTabChange("general")}>General</button>
+          <button type="button" role="tab" aria-selected={activeTab === "market"} onClick={() => onTabChange("market")}>Market</button>
+          <button type="button" role="tab" aria-selected={activeTab === "equipment"} onClick={() => onTabChange("equipment")}>Equipment</button>
         </div>
         <div className="planet-modal-content">
-          {tab === "general" && <PlanetInfoGeneral planet={planet}/>}
-          {tab === "market" && <PlanetInfoMarket planet={planet}/>}
-          {tab === "equipment" && <PlanetInfoEquipment planet={planet}/>}
+          {activeTab === "general" && <PlanetInfoGeneral planet={planet}/>}
+          {activeTab === "market" && <PlanetInfoMarket planet={planet}/>}
+          {activeTab === "equipment" && <PlanetInfoEquipment planet={planet}/>}
         </div>
       </div>
     </div>

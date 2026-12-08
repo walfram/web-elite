@@ -13,19 +13,19 @@ Web Elite is a React and TypeScript prototype that recreates elements of the Cla
 
 ## Technology
 
-- React 18
-- TypeScript 5.6
-- Vite 6
+- React 19
+- TypeScript 6
+- Vite 8
 - Redux Toolkit and React Redux
 - React Router
-- Vitest
-- ESLint
+- Vitest 5
+- ESLint 10
 
 ## Getting started
 
 Requirements:
 
-- Node.js 18 or newer
+- Node.js 24 or newer
 - npm
 
 Install dependencies and start the development server:

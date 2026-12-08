@@ -45,6 +45,7 @@ export default function Planets() {
           <PlanetInfoModal
             planet={selectedPlanet}
             activeTab={activeTab}
+            onTabChange={setActiveTab}
             callback={() => setSelectedPlanet(null)}
           />
         }
