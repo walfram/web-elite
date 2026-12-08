@@ -1,7 +1,23 @@
-export type Seed = {
-  w0: number,
-  w1: number,
-  w2: number
+export type Seed = Readonly<{
+  w0: number;
+  w1: number;
+  w2: number;
+}>;
+
+export function normalizeSeedValue(value: number): number {
+  if (!Number.isFinite(value)) {
+    return 0;
+  }
+
+  return Math.min(0xFFFF, Math.max(0, Math.floor(value)));
+}
+
+export function createSeed(w0: number, w1: number, w2: number): Seed {
+  return {
+    w0: normalizeSeedValue(w0),
+    w1: normalizeSeedValue(w1),
+    w2: normalizeSeedValue(w2)
+  };
 }
 
 function rotateLeft(n: number): number {
@@ -15,26 +31,18 @@ function twist(n: number): number {
 
 // returns next galaxy's seed, 8 twists return to 1st galaxy
 export function nextSeed(seed: Seed): Seed {
-  return {
-    w0: twist(seed.w0),
-    w1: twist(seed.w1),
-    w2: twist(seed.w2)
-  }
+  return createSeed(
+    twist(seed.w0),
+    twist(seed.w1),
+    twist(seed.w2)
+  );
 }
 
 export function classicSeed(): Seed {
-  return {
-    w0: 0x5A4A,
-    w1: 0x0248,
-    w2: 0xB753
-  }
+  return createSeed(0x5A4A, 0x0248, 0xB753);
 }
 
 export function tweakSeed(seed: Seed): Seed {
   const temp = (seed.w0 + seed.w1 + seed.w2) & 0xFFFF;
-  return {
-    w0: seed.w1,
-    w1: seed.w2,
-    w2: temp
-  }
+  return createSeed(seed.w1, seed.w2, temp);
 }

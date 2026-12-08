@@ -1,30 +1,12 @@
 import {Planet} from "@/features/galaxy/model/classic-elite.ts";
 
 export type Equipment = {
-  name: string;
-  minTechLevel: number;
-  price: number;
-}
+  readonly name: string;
+  readonly minTechLevel: number;
+  readonly price: number;
+};
 
-export abstract class Laser {
-  power = 1;
-  fire() {
-    return this.power;
-  };
-}
-
-export class PulseLaser extends Laser implements Equipment {
-  minTechLevel = 4;
-  name = "PulseLaser";
-  power = 400;
-  price = 400;
-}
-
-export type BeamLaser = Equipment & Laser;
-export type MilitaryLaser = Equipment & Laser;
-export type MiningLaser = Equipment & Laser;
-
-const items: Equipment[] = [
+const items: readonly Equipment[] = Object.freeze([
   {name: "Fuel", minTechLevel: 1, price: 2},
   {name: "Missile", minTechLevel: 2, price: 300},
   {name: "Cargo Bay Expansion", minTechLevel: 2, price: 4000},
@@ -39,13 +21,13 @@ const items: Equipment[] = [
   {name: "Galactic Hyper-drive", minTechLevel: 11, price: 50000},
   {name: "Military Laser", minTechLevel: 11, price: 60000},
   {name: "Mining Laser", minTechLevel: 11, price: 8000}
-]
+]);
 
-export function equipmentList(planet?: Planet) : Equipment[] {
-  if (planet) {
-    return equipmentList().filter(eq => eq.minTechLevel <= (planet.techLevel + 1));
-  } else {
-    return [...items];
-  }
+export function equipmentList(): readonly Equipment[] {
+  return items;
+}
+
+export function availableEquipment(planet: Planet): readonly Equipment[] {
+  return items.filter(eq => eq.minTechLevel <= planet.techLevel + 1);
 }
 

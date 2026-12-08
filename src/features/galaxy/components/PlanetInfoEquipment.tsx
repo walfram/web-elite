@@ -1,5 +1,5 @@
 import {Planet} from "@/features/galaxy/model/classic-elite.ts";
-import {equipmentList} from "@/features/galaxy/model/equipment.ts";
+import {availableEquipment} from "@/features/galaxy/model/equipment.ts";
 import FormattedPrice from "@/features/galaxy/components/FormattedPrice.tsx";
 
 export default function PlanetInfoEquipment({planet} : {planet: Planet}) {
@@ -15,7 +15,7 @@ export default function PlanetInfoEquipment({planet} : {planet: Planet}) {
           </tr>
           </thead>
           <tbody>
-          {equipmentList(planet).map((eq, idx) => {
+          {availableEquipment(planet).map((eq, idx) => {
             return (
               <tr key={"eq" + idx}>
                 <td>{eq.name}</td>

@@ -4,7 +4,7 @@ import {expect, test} from "vitest";
 
 test("should generate classic 1st galaxy", () => {
   const seed = classicSeed();
-  const planets : Planet[] = galaxy(seed);
+  const planets: readonly Planet[] = galaxy(seed);
 
   expect(planets.length).toBe(256);
 

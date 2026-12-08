@@ -1,4 +1,4 @@
-import {classicSeed, nextSeed, Seed, tweakSeed} from "@/features/galaxy/model/seed.ts";
+import {classicSeed, createSeed, nextSeed, normalizeSeedValue, Seed, tweakSeed} from "@/features/galaxy/model/seed.ts";
 import {expect, test} from "vitest";
 
 test("should tweak seed", () => {
@@ -43,3 +43,17 @@ test("should return original seed after 8 twists", () => {
   expect(seed.w1).toBe(0x0248);
   expect(seed.w2).toBe(0xB753);
 })
+
+test("should normalize seed values", () => {
+  expect(normalizeSeedValue(-1)).toBe(0);
+  expect(normalizeSeedValue(70000)).toBe(0xFFFF);
+  expect(normalizeSeedValue(Number.NaN)).toBe(0);
+});
+
+test("should create normalized seed values", () => {
+  expect(createSeed(-1, 70000, 12.9)).toEqual({
+    w0: 0,
+    w1: 0xFFFF,
+    w2: 12
+  });
+});

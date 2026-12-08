@@ -3,12 +3,20 @@ import {Seed, tweakSeed} from "@/features/galaxy/model/seed.ts";
 // generation code adapted from https://github.com/richcarl/txtelite/blob/master/txtelite.c
 
 export type Position = {
-  x: number,
-  y: number
-}
+  readonly x: number;
+  readonly y: number;
+};
 
-export function economyOf(type: number): string {
-  return [
+export type Economy = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type Government = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type SpeciesKind = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export type Species = Readonly<{
+  humanColony: boolean;
+  species: SpeciesKind;
+}>;
+
+const economies = [
     "Rich_Ind",
     "Average_Ind",
     "Poor_Ind",
@@ -16,11 +24,14 @@ export function economyOf(type: number): string {
     "Mainly_Agr",
     "Rich_Agr",
     "Average_Agr",
-    "Poor_Agr"][type];
+    "Poor_Agr"
+] as const;
+
+export function economyOf(type: Economy): string {
+  return economies[type] ?? "Unknown";
 }
 
-export function governmentOf(type: number): string {
-  return [
+const governments = [
     "Anarchy",
     "Feudal",
     "Multi_gov",
@@ -28,14 +39,18 @@ export function governmentOf(type: number): string {
     "Communist",
     "Confederacy",
     "Democracy",
-    "Corporate_State"][type];
+    "Corporate_State"
+] as const;
+
+export function governmentOf(type: Government): string {
+  return governments[type] ?? "Unknown";
 }
 
 export function speciesOf(type: Species): string {
   if (type.humanColony)
     return "Human colonies";
 
-  return [
+  const species = [
     "Rodents",
     "Frogs",
     "Lizards",
@@ -43,25 +58,31 @@ export function speciesOf(type: Species): string {
     "Birds",
     "Humanoids",
     "Felines",
-    "Insects"][type.species];
+    "Insects"
+  ] as const;
+
+  return species[type.species] ?? "Unknown";
 }
 
-type Species = {
-  humanColony : boolean;
-  species: number;
-}
+export type Planet = Readonly<{
+  id: string;
+  name: string;
+  position: Readonly<Position>;
+  radius: number;
+  government: Government;
+  economy: Economy;
+  techLevel: number;
+  population: number;
+  productivity: number;
+  species: Species;
+}>;
 
-export type Planet = {
-  id: string,
-  name: string,
-  position: Position,
-  radius: number,
-  government: number,
-  economy: number,
-  techLevel: number,
-  population: number,
-  productivity: number,
-  species: Species
+function toCode<T extends number>(value: number, _fallback: T): T {
+  if (!Number.isFinite(value)) {
+    return _fallback;
+  }
+
+  return Math.min(7, Math.max(0, Math.trunc(value))) as T;
 }
 
 function speciesType(seed: Seed, position : Position): Species {
@@ -76,28 +97,28 @@ function speciesType(seed: Seed, position : Position): Species {
 
   return {
     humanColony : humanColony,
-    species : species
+    species : toCode(species, 0 as SpeciesKind)
   }
 }
 
 const pairs = "..LEXEGEZACEBISOUSESARMAINDIREA.ERATENBERALAVETIEDORQUANTEISRION";
 
-export function galaxy(seed: Seed): Planet[] {
+export function galaxy(seed: Seed): readonly Planet[] {
   const planets: Planet[] = [];
 
   for (let i = 0; i < 256; i++) {
-    const longNameFlag = seed.w0 & 64;
+    const longNameFlag = (seed.w0 & 64) > 0;
     const position: Position = {
       x: seed.w1 >> 8,
       y: seed.w0 >> 8
     }
 
-    const government = (seed.w1 >> 3) & 7;
+    const government = toCode((seed.w1 >> 3) & 7, 0 as Government);
 
-    let economy = (seed.w0 >> 8) & 7;
+    let economy = toCode((seed.w0 >> 8) & 7, 0 as Economy);
 
     if (government <= 1)
-      economy = economy | 2;
+      economy = toCode(economy | 2, 0 as Economy);
 
     let techLevel = ((seed.w1 >> 8) & 3) + (economy ^ 7);
     techLevel += government >> 1;
@@ -111,18 +132,8 @@ export function galaxy(seed: Seed): Planet[] {
     let productivity = ((economy ^ 7) + 3) * (government + 4);
     productivity *= population * 8;
 
-    planets[i] = {
-      id: i.toString(),
-      name: "raxxla ;)",
-      position: position,
-      radius: 256 * (((seed.w2 >> 8) & 15) + 11) + position.x,
-      government: government,
-      economy: economy,
-      techLevel: techLevel,
-      population: population,
-      productivity: productivity,
-      species: speciesType(seed, position)
-    };
+    const radius = 256 * (((seed.w2 >> 8) & 15) + 11) + position.x;
+    const species = speciesType(seed, position);
 
     const pair1 = 2 * ((seed.w2 >> 8) & 31);
     seed = tweakSeed(seed);
@@ -138,10 +149,22 @@ export function galaxy(seed: Seed): Planet[] {
 
     const name: string[] = [];
     name.push(pairs[pair1], pairs[pair1 + 1], pairs[pair2], pairs[pair2 + 1], pairs[pair3], pairs[pair3 + 1]);
-    if (longNameFlag > 0) {
+    if (longNameFlag) {
       name.push(pairs[pair4], pairs[pair4 + 1]);
     }
-    planets[i].name = name.filter(e => e !== ".").join("");
+
+    planets[i] = {
+      id: i.toString(),
+      name: name.filter(e => e !== ".").join(""),
+      position,
+      radius,
+      government,
+      economy,
+      techLevel,
+      population,
+      productivity,
+      species
+    };
   }
 
   return planets;

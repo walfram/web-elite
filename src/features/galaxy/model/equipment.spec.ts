@@ -1,13 +1,14 @@
-import {Equipment, equipmentList} from "@/features/galaxy/model/equipment.ts";
+import {Planet} from "@/features/galaxy/model/classic-elite.ts";
+import {availableEquipment, Equipment, equipmentList} from "@/features/galaxy/model/equipment.ts";
 import {expect, test} from "vitest";
 
 test("should return equipment list", () => {
-  const items : Equipment[] = equipmentList();
+  const items: readonly Equipment[] = equipmentList();
   expect(items.length).toBeGreaterThan(0);
 })
 
 test("should filter equipment by planet technology level", () => {
-  const planet = {
+  const planet: Planet = {
     id: "1",
     name: "Test",
     position: {x: 0, y: 0},
@@ -20,7 +21,7 @@ test("should filter equipment by planet technology level", () => {
     species: {humanColony: true, species: 0}
   };
 
-  const items = equipmentList(planet);
+  const items = availableEquipment(planet);
 
   expect(items.some((item) => item.name === "Fuel")).toBe(true);
   expect(items.some((item) => item.name === "Pulse Laser")).toBe(true);

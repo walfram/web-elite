@@ -1,7 +1,7 @@
 import {expect, test } from "vitest";
-import {Commodity, commodityList, localMarketOffer, Unit} from "@/features/galaxy/model/commodities.ts";
+import {Commodity, commodityList, createCommodity, localMarketOffer, Unit} from "@/features/galaxy/model/commodities.ts";
 
-const commodity = new Commodity(0x41, -0x03, 0x02, 0x07, Unit.TONNES, "Radioactives");
+const commodity = createCommodity(0x41, -0x03, 0x02, 0x07, Unit.TONNES, "Radioactives");
 
 test("should return correct local market offer for economy = 0 (rich ind) onrira", () => {
   const localOffer = localMarketOffer(0, commodity);
@@ -28,7 +28,7 @@ test("commodities contain legal and illegal stuff", () => {
 });
 
 test("should return complete list of commodities", () => {
-  const commodities: Commodity[] = commodityList();
+  const commodities: readonly Commodity[] = commodityList();
   expect(commodities.length).toBe(17);
 });
 
@@ -37,4 +37,14 @@ test("should apply market fluctuation explicitly", () => {
 
   expect(localOffer.localPrice).toBe(288);
   expect(localOffer.localQuantity).toBe(9);
+});
+
+test("should create only-buy commodities with no local quantity", () => {
+  const alienItems = createCommodity(0x35, 0x0F, 0xC0, 0x07, Unit.TONNES, "Alien Items", false, true);
+
+  expect(localMarketOffer(0, alienItems).localQuantity).toBe(0);
+});
+
+test("should expose immutable commodity values", () => {
+  expect(Object.isFrozen(commodity)).toBe(true);
 });
