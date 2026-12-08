@@ -3,6 +3,7 @@ import PlanetInfoGeneral from "./PlanetInfoGeneral.tsx";
 import PlanetInfoEquipment from "./PlanetInfoEquipment.tsx";
 import PlanetInfoMarket from "./PlanetInfoMarket.tsx";
 import {useEffect} from "react";
+import "./PlanetInfoModal.css";
 
 export type ActiveTab = "general" | "market" | "equipment";
 

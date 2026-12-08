@@ -1,0 +1,31 @@
+:root {
+  --text-primary: #222;
+  --border-light: #ddd;
+  --warning-background: #fff3cd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: system-ui, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.text-end {
+  text-align: right;
+}
+
+.table-warning {
+  background: var(--warning-background);
+}
