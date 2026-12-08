@@ -1,6 +1,6 @@
-import {economyOf, governmentOf, Planet, speciesOf} from "../galaxy/classic-elite.tsx";
-import {useAppSelector} from "../store/store.ts";
-import {planetsSelector} from "../store/GalaxySlice.ts";
+import {economyOf, governmentOf, Planet, speciesOf} from "../model/classic-elite.ts";
+import {useAppSelector} from "../../../app/store.ts";
+import {planetsSelector} from "../state/selectors.ts";
 import {useState} from "react";
 import PlanetInfoModal, {ActiveTab} from "./PlanetInfoModal.tsx";
 import "./Planets.css";

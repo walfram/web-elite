@@ -1,4 +1,4 @@
-import SeedForm from "../components/SeedForm.tsx";
+import SeedForm from "../features/galaxy/components/SeedForm.tsx";
 import {Outlet} from "react-router";
 
 export default function Layout() {

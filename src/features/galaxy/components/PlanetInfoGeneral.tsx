@@ -1,4 +1,4 @@
-import {economyOf, governmentOf, Planet} from "../galaxy/classic-elite.tsx";
+import {economyOf, governmentOf, Planet} from "../model/classic-elite.ts";
 
 export default function PlanetInfoGeneral({planet} : {planet : Planet}) {
   return (

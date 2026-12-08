@@ -1,5 +1,5 @@
-import {localMarket} from "../galaxy/commodities.tsx";
-import {Planet} from "../galaxy/classic-elite.tsx";
+import {localMarket} from "../model/commodities.ts";
+import {Planet} from "../model/classic-elite.ts";
 import FormattedUnit from "./FormattedUnit.tsx";
 import FormattedPrice from "./FormattedPrice.tsx";
 

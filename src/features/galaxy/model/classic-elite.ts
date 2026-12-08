@@ -1,4 +1,4 @@
-import {Seed, tweakSeed} from "./seed.tsx";
+import {Seed, tweakSeed} from "./seed.ts";
 
 // generation code adapted from https://github.com/richcarl/txtelite/blob/master/txtelite.c
 

@@ -1,4 +1,4 @@
-import {Equipment, equipmentList} from "./equipment.tsx";
+import {Equipment, equipmentList} from "./equipment.ts";
 import {expect, test} from "vitest";
 
 test("should return equipment list", () => {

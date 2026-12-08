@@ -1,10 +1,10 @@
 import {configureStore} from "@reduxjs/toolkit";
 import {useDispatch, useSelector} from "react-redux";
-import {GalaxySlice} from "./GalaxySlice.ts";
+import {galaxySlice} from "../features/galaxy/state/galaxySlice.ts";
 
 export const store = configureStore({
   reducer: {
-    galaxy: GalaxySlice.reducer
+    galaxy: galaxySlice.reducer
   },
   devTools: true
 });

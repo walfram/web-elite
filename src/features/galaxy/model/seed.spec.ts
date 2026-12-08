@@ -1,4 +1,4 @@
-import {classicSeed, nextSeed, Seed, tweakSeed} from "./seed.tsx";
+import {classicSeed, nextSeed, Seed, tweakSeed} from "./seed.ts";
 import {expect, test} from "vitest";
 
 test("should tweak seed", () => {

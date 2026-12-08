@@ -1,4 +1,4 @@
-import {Planet} from "./classic-elite.tsx";
+import {Planet} from "./classic-elite.ts";
 
 export type Equipment = {
   name: string;

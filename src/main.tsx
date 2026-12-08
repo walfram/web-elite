@@ -1,24 +1,9 @@
 import {StrictMode} from "react";
 import * as ReactDOM from "react-dom/client";
-import Layout from "./pages/Layout.tsx";
-import Planets from "./components/Planets.tsx";
-
-import {createBrowserRouter, RouterProvider} from "react-router";
+import {RouterProvider} from "react-router";
 import {Provider} from "react-redux";
-import {store} from "./store/store.ts";
-
-const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <Layout/>,
-    children: [
-      {
-        index: true,
-        element: <Planets/>
-      }
-    ]
-  }
-]);
+import {router} from "./app/router.tsx";
+import {store} from "./app/store.ts";
 
 
 const root = ReactDOM.createRoot(

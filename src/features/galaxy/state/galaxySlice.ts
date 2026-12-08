@@ -1,7 +1,5 @@
-import {createSlice, PayloadAction, createSelector} from "@reduxjs/toolkit";
-import {classicSeed, nextSeed, Seed} from "../galaxy/seed.tsx";
-import {galaxy} from "../galaxy/classic-elite.tsx";
-import {RootState} from "./store.ts";
+import {createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {classicSeed, Seed} from "../model/seed.ts";
 
 type GalaxyState = {
   seed: Seed;
@@ -13,7 +11,7 @@ const initialGalaxyState: GalaxyState = {
   galaxyId: 0
 }
 
-export const GalaxySlice = createSlice({
+export const galaxySlice = createSlice({
   name: "GalaxySlice",
   initialState: initialGalaxyState,
   reducers: {
@@ -48,7 +46,7 @@ export const GalaxySlice = createSlice({
 
 export const {
   switchToClassicSeed, switchToRandomSeed, changeW0, changeW1, changeW2, changeGalaxyId
-} = GalaxySlice.actions;
+} = galaxySlice.actions;
 
 function clampSeedValue(value: number): number {
   if (!Number.isFinite(value)) {
@@ -56,19 +54,3 @@ function clampSeedValue(value: number): number {
   }
   return Math.min(0xFFFF, Math.max(0, Math.floor(value)));
 }
-
-export const effectiveSeedSelector = createSelector(
-  [(state: RootState) => state.galaxy.seed, (state: RootState) => state.galaxy.galaxyId],
-  (seed, galaxyId) => {
-    let effectiveSeed = {...seed};
-    for (let i = 0; i < galaxyId; i++) {
-      effectiveSeed = nextSeed(effectiveSeed);
-    }
-    return effectiveSeed;
-  }
-);
-
-export const planetsSelector = createSelector(
-  [effectiveSeedSelector],
-  (seed) => galaxy(seed)
-);

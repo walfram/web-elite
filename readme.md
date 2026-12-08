@@ -50,11 +50,12 @@ npm run preview  # Preview the production build locally
 
 ## Project structure
 
-- `src/main.tsx` - application entry point and router configuration
+- `src/main.tsx` - application entry point
+- `src/app/` - application router and Redux store
 - `src/pages/` - page-level layout components
-- `src/components/` - planet table, seed form, and planet detail components
-- `src/store/` - Redux store, slice, state, and selectors
-- `src/galaxy/` - seeds, galaxy generation, commodities, equipment, and unit tests
+- `src/features/galaxy/components/` - galaxy UI components and styles
+- `src/features/galaxy/model/` - seed, galaxy, market, and equipment logic with unit tests
+- `src/features/galaxy/state/` - galaxy Redux slice and selectors
 
 ## Current status
 

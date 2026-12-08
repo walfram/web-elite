@@ -1,4 +1,4 @@
-import {Planet} from "../galaxy/classic-elite.tsx";
+import {Planet} from "../model/classic-elite.ts";
 import PlanetInfoGeneral from "./PlanetInfoGeneral.tsx";
 import PlanetInfoEquipment from "./PlanetInfoEquipment.tsx";
 import PlanetInfoMarket from "./PlanetInfoMarket.tsx";
