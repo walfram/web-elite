@@ -1,50 +1,74 @@
-# React + TypeScript + Vite
+# Web Elite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web Elite is a React and TypeScript prototype that recreates elements of the Classic Elite galaxy: deterministic 256-planet generation, planet characteristics, local markets, and available equipment.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Generate the classic Elite seed or a random 16-bit seed.
+- Generate and display a 256-planet galaxy.
+- View planet name, coordinates, government, economy, technology level, population, productivity, radius, and species.
+- Calculate commodity prices and quantities for local planetary markets.
+- Filter equipment according to the planet's technology level.
+- Generate subsequent galaxies with the Elite seed-twisting implementation.
 
-## Expanding the ESLint configuration
+## Technology
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- React 18
+- TypeScript 5.6
+- Vite 6
+- Redux Toolkit and React Redux
+- React Router
+- Vitest
+- ESLint
 
-- Configure the top-level `parserOptions` property like this:
+## Getting started
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+Requirements:
+
+- Node.js 18 or newer
+- npm
+
+Install dependencies and start the development server:
+
+```powershell
+npm install
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Open the URL reported by Vite, normally `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Available commands
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```powershell
+npm run dev      # Start the Vite development server
+npm run build    # Run TypeScript project builds and create a production bundle
+npm run lint     # Run ESLint
+npx vitest run   # Run the unit tests once
+npm run preview  # Preview the production build locally
+```
+
+## Project structure
+
+- `src/main.tsx` - application entry point and router configuration
+- `src/pages/` - page-level layout components
+- `src/components/` - planet table, seed form, and planet detail components
+- `src/store/` - Redux store, slice, state, and selectors
+- `src/galaxy/` - seeds, galaxy generation, commodities, equipment, and unit tests
+
+## Current status
+
+The galaxy-generation and data-domain logic is covered by unit tests, and the production build and lint checks pass. The UI is still a prototype:
+
+- Planet detail buttons do not yet open a modal.
+- Galaxy 2–8 selection is not yet connected to the generated seed.
+- Seed input validation is incomplete.
+- Market fluctuation is fixed at zero.
+- The README and the fix backlog are tracked in [FIX_PLAN.md](FIX_PLAN.md).
+
+## Testing
+
+Vitest is used for deterministic generation and economy/equipment calculations. Run it with:
+
+```powershell
+npx vitest run
 ```
