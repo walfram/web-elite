@@ -6,11 +6,11 @@ export default function Layout() {
   return (
     <>
 
-      <div className="bg-dark-subtle">
+      <header className="seed-form">
         <SeedForm/>
-      </div>
+      </header>
 
-      <main className="p-2">
+      <main>
         <Outlet/>
       </main>
 

@@ -43,7 +43,8 @@ Open the URL reported by Vite, normally `http://localhost:5173`.
 npm run dev      # Start the Vite development server
 npm run build    # Run TypeScript project builds and create a production bundle
 npm run lint     # Run ESLint
-npx vitest run   # Run the unit tests once
+npm test         # Run the unit tests once
+npm run test:watch # Run Vitest in watch mode
 npm run preview  # Preview the production build locally
 ```
 
@@ -57,18 +58,14 @@ npm run preview  # Preview the production build locally
 
 ## Current status
 
-The galaxy-generation and data-domain logic is covered by unit tests, and the production build and lint checks pass. The UI is still a prototype:
+The galaxy-generation and data-domain logic is covered by unit tests. The planet modal, Galaxy 1–8 selection, seed validation, and explicit market fluctuation parameter are implemented.
 
-- Planet detail buttons do not yet open a modal.
-- Galaxy 2–8 selection is not yet connected to the generated seed.
-- Seed input validation is incomplete.
-- Market fluctuation is fixed at zero.
-- The README and the fix backlog are tracked in [FIX_PLAN.md](FIX_PLAN.md).
+The project build, lint, and unit-test suite pass. Remaining enhancement ideas and implementation history are tracked in [FIX_PLAN.md](FIX_PLAN.md).
 
 ## Testing
 
 Vitest is used for deterministic generation and economy/equipment calculations. Run it with:
 
 ```powershell
-npx vitest run
+npm test
 ```

@@ -31,3 +31,10 @@ test("should return complete list of commodities", () => {
   const commodities: Commodity[] = commodityList();
   expect(commodities.length).toBe(17);
 });
+
+test("should apply market fluctuation explicitly", () => {
+  const localOffer = localMarketOffer(0, commodity, 0x07);
+
+  expect(localOffer.localPrice).toBe(288);
+  expect(localOffer.localQuantity).toBe(9);
+});

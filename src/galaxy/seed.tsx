@@ -32,10 +32,6 @@ export function classicSeed(): Seed {
 
 export function tweakSeed(seed: Seed): Seed {
   const temp = (seed.w0 + seed.w1 + seed.w2) & 0xFFFF;
-  // seed.w0 = seed.w1;
-  // seed.w1 = seed.w2;
-  // seed.w2 = temp;
-
   return {
     w0: seed.w1,
     w1: seed.w2,

@@ -1,13 +1,23 @@
-import {economyOf, galaxy, governmentOf, Planet, speciesOf} from "../galaxy/classic-elite.tsx";
+import {economyOf, governmentOf, Planet, speciesOf} from "../galaxy/classic-elite.tsx";
 import {useAppSelector} from "../store/store.ts";
+import {planetsSelector} from "../store/GalaxySlice.ts";
+import {useState} from "react";
+import PlanetInfoModal, {ActiveTab} from "./PlanetInfoModal.tsx";
 import "./Planets.css";
 
 export default function Planets() {
-  const seed = useAppSelector(state => state.galaxy.seed);
-  const planets = galaxy(seed);
+  const planets = useAppSelector(planetsSelector);
+  const [selectedPlanet, setSelectedPlanet] = useState<Planet | null>(null);
+  const [activeTab, setActiveTab] = useState<ActiveTab>("general");
+
+  function openPlanet(planet: Planet, tab: ActiveTab) {
+    setSelectedPlanet(planet);
+    setActiveTab(tab);
+  }
 
   return (
       <>
+        <div className="planet-table-wrapper">
         <table className={"planet-list-table"}>
           <thead>
           <tr>
@@ -25,24 +35,29 @@ export default function Planets() {
           </tr>
           </thead>
           <tbody>
-          {planets.map((planet) => <PlanetRow planet={planet} key={planet.id}/>)}
+          {planets.map((planet) => (
+            <PlanetRow planet={planet} key={planet.id} onOpen={openPlanet}/>
+          ))}
           </tbody>
         </table>
-
-        <div>TODO planet modal(s)</div>
+        </div>
+        {selectedPlanet &&
+          <PlanetInfoModal
+            planet={selectedPlanet}
+            activeTab={activeTab}
+            callback={() => setSelectedPlanet(null)}
+          />
+        }
       </>
   );
 }
 
 type PlanetRowProps = {
   planet: Planet;
+  onOpen: (planet: Planet, tab: ActiveTab) => void;
 }
 
-function PlanetRow({planet}: PlanetRowProps) {
-  function planetInfo(planet: Planet, showTab: string) {
-    console.log(planet, showTab);
-  }
-
+function PlanetRow({planet, onOpen}: PlanetRowProps) {
   return (
       <tr>
         <td>{planet.id}</td>
@@ -56,9 +71,27 @@ function PlanetRow({planet}: PlanetRowProps) {
         <td>{planet.productivity}</td>
         <td>{speciesOf(planet.species)}</td>
         <td className={"buttons"}>
-          <button onClick={() => planetInfo(planet, "information")} className={"information"}></button>
-          <button onClick={() => planetInfo(planet, "market")} className={"market"}></button>
-          <button onClick={() => planetInfo(planet, "equipment")} className={"equipment"}></button>
+          <button
+            type="button"
+            aria-label={`View ${planet.name} general information`}
+            title="General information"
+            onClick={() => onOpen(planet, "general")}
+            className={"information"}
+          ></button>
+          <button
+            type="button"
+            aria-label={`View ${planet.name} market`}
+            title="Market"
+            onClick={() => onOpen(planet, "market")}
+            className={"market"}
+          ></button>
+          <button
+            type="button"
+            aria-label={`View ${planet.name} equipment`}
+            title="Equipment"
+            onClick={() => onOpen(planet, "equipment")}
+            className={"equipment"}
+          ></button>
         </td>
       </tr>
   );

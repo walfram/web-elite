@@ -62,11 +62,8 @@ export type MarketOffer = {
   localQuantity : number;
 }
 
-export function localMarketOffer(economy: number, commodity: Commodity) : MarketOffer {
+export function localMarketOffer(economy: number, commodity: Commodity, fluct = 0) : MarketOffer {
   const product = economy * commodity.gradient;
-
-  // TODO move fluct to func params
-  const fluct = 0x00;
   const changing = fluct & commodity.maskByte;
   let q = (commodity.baseQuantity + changing - product) & 0xFF;
 

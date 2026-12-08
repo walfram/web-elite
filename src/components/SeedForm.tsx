@@ -3,10 +3,19 @@ import {ChangeEvent} from "react";
 import {useAppDispatch, useAppSelector} from "../store/store.ts";
 import {changeGalaxyId, changeW0, changeW1, changeW2, switchToClassicSeed, switchToRandomSeed} from "../store/GalaxySlice.ts";
 
-export default function SeedForm() {
-  console.log("SeedForm rendered");
+function parseHexSeed(value: string): number | null {
+  const trimmed = value.trim();
+  if (!/^0x[0-9a-f]{1,4}$/i.test(trimmed)) {
+    return null;
+  }
 
+  const parsed = Number.parseInt(trimmed.slice(2), 16);
+  return parsed >= 0 && parsed <= 0xFFFF ? parsed : null;
+}
+
+export default function SeedForm() {
   const seed = useAppSelector(state => state.galaxy.seed);
+  const galaxyId = useAppSelector(state => state.galaxy.galaxyId);
   const dispatch = useAppDispatch();
 
   function onClassicSeedClick() {
@@ -18,15 +27,18 @@ export default function SeedForm() {
   }
 
   function onW0Change(event: ChangeEvent<HTMLInputElement>) {
-    dispatch(changeW0(Number(event.currentTarget.value)));
+    const value = parseHexSeed(event.currentTarget.value);
+    if (value !== null) dispatch(changeW0(value));
   }
 
   function onW1Change(event: ChangeEvent<HTMLInputElement>) {
-    dispatch(changeW1(Number(event.currentTarget.value)))
+    const value = parseHexSeed(event.currentTarget.value);
+    if (value !== null) dispatch(changeW1(value));
   }
 
   function onW2Change(event: ChangeEvent<HTMLInputElement>) {
-    dispatch(changeW2(Number(event.currentTarget.value)));
+    const value = parseHexSeed(event.currentTarget.value);
+    if (value !== null) dispatch(changeW2(value));
   }
 
   function onGalaxyIdChange(event: ChangeEvent<HTMLSelectElement>) {
@@ -55,7 +67,7 @@ export default function SeedForm() {
 
         <div>
           <label>Galaxy</label>
-          <select onChange={onGalaxyIdChange}>
+          <select value={galaxyId} onChange={onGalaxyIdChange}>
             {
               [...Array(8)].map((_, idx) => <option key={`galaxy-id-${idx}`} value={idx}>{idx + 1}</option>)
             }

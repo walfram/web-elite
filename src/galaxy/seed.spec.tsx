@@ -8,11 +8,12 @@ test("should tweak seed", () => {
     w2: 3333
   }
 
-  tweakSeed(seed);
+  const tweaked = tweakSeed(seed);
 
-  expect(seed.w0).toBe(2222);
-  expect(seed.w1).toBe(3333);
-  expect(seed.w2).toBe(1111 + 2222 + 3333);
+  expect(tweaked.w0).toBe(2222);
+  expect(tweaked.w1).toBe(3333);
+  expect(tweaked.w2).toBe(1111 + 2222 + 3333);
+  expect(seed).toEqual({w0: 1111, w1: 2222, w2: 3333});
 });
 
 test("should return correct seed values for initial seed", () => {
