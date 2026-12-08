@@ -11,9 +11,13 @@
 
 .planet-modal {
   width: min(700px, 100%);
+  height: min(42rem, 85vh);
   max-height: 90vh;
-  overflow: auto;
-  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
   background: white;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
@@ -22,6 +26,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
   padding: 0.75rem 1rem;
   border-bottom: 1px solid #ddd;
 }
@@ -32,20 +37,43 @@
 
 .planet-modal-tabs {
   display: flex;
+  flex-shrink: 0;
   gap: 0.25rem;
-  padding: 0.75rem 1rem 0;
+  margin: 0 1rem;
+  border-bottom: 1px solid #dbe2ea;
 }
 
 .planet-modal-tabs button {
-  padding: 0.4rem 0.75rem;
+  position: relative;
+  margin-bottom: -1px;
+  padding: 0.65rem 0.9rem;
+  border-color: transparent;
+  border-bottom-color: #dbe2ea;
+  border-radius: 0.45rem 0.45rem 0 0;
+  background: transparent;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .planet-modal-tabs button[aria-selected="true"] {
-  background: #d9edf7;
-  border-color: #31708f;
+  border-color: #dbe2ea;
+  border-bottom-color: #fff;
+  background: #fff;
+  color: #1d4ed8;
+  font-weight: 650;
+}
+
+.planet-modal-tabs button:hover:not([aria-selected="true"]) {
+  border-color: transparent;
+  border-bottom-color: #dbe2ea;
+  background: #f8fafc;
+  color: #334155;
 }
 
 .planet-modal-content {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
   padding: 1rem;
 }
 

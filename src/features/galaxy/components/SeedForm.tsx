@@ -47,8 +47,8 @@ export default function SeedForm() {
 
   return (
       <div>
-        <button onClick={() => onClassicSeedClick()}>Use classic seed</button>
-        <button onClick={() => onRandomSeedClick()}>Random seed</button>
+        <button type="button" onClick={onClassicSeedClick}>Use classic seed</button>
+        <button type="button" onClick={onRandomSeedClick}>Random seed</button>
 
         <div>
           <label>w0</label>

@@ -2,6 +2,11 @@
   --text-primary: #222;
   --border-light: #ddd;
   --warning-background: #fff3cd;
+  --button-text: #263445;
+  --button-border: #cbd5e1;
+  --button-background: #fff;
+  --button-hover-background: #f1f5f9;
+  --focus-ring: #2563eb;
 }
 
 *,
@@ -20,6 +25,45 @@ button,
 input,
 select {
   font: inherit;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--button-border);
+  border-radius: 0.4rem;
+  background: var(--button-background);
+  color: var(--button-text);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--button-hover-background);
+  border-color: #94a3b8;
+}
+
+button:active:not(:disabled) {
+  background: #e2e8f0;
+}
+
+button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--focus-ring) 35%, transparent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .text-end {

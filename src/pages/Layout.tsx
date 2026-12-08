@@ -11,7 +11,7 @@ export default function Layout() {
         <SeedForm/>
       </header>
 
-      <main>
+      <main className="layout-main">
         <Outlet/>
       </main>
 
