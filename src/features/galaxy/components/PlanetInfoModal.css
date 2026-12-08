@@ -11,7 +11,7 @@
 
 .planet-modal {
   width: min(700px, 100%);
-  height: min(42rem, 85vh);
+  height: min(48rem, 85vh);
   max-height: 90vh;
   display: flex;
   flex-direction: column;
