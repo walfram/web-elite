@@ -1,4 +1,4 @@
-import {Planet} from "./classic-elite.ts";
+import {Planet} from "@/features/galaxy/model/classic-elite.ts";
 
 export type Equipment = {
   name: string;

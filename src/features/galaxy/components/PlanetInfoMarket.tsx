@@ -1,7 +1,7 @@
-import {localMarket} from "../model/commodities.ts";
-import {Planet} from "../model/classic-elite.ts";
-import FormattedUnit from "./FormattedUnit.tsx";
-import FormattedPrice from "./FormattedPrice.tsx";
+import {localMarket} from "@/features/galaxy/model/commodities.ts";
+import {Planet} from "@/features/galaxy/model/classic-elite.ts";
+import FormattedUnit from "@/features/galaxy/components/FormattedUnit.tsx";
+import FormattedPrice from "@/features/galaxy/components/FormattedPrice.tsx";
 
 export default function PlanetInfoMarket({planet}: { planet: Planet }) {
   return (

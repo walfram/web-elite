@@ -1,7 +1,7 @@
 import {createSelector} from "@reduxjs/toolkit";
-import type {RootState} from "../../../app/store.ts";
-import {galaxy} from "../model/classic-elite.ts";
-import {nextSeed} from "../model/seed.ts";
+import type {RootState} from "@/app/store.ts";
+import {galaxy} from "@/features/galaxy/model/classic-elite.ts";
+import {nextSeed} from "@/features/galaxy/model/seed.ts";
 
 export const effectiveSeedSelector = createSelector(
   [(state: RootState) => state.galaxy.seed, (state: RootState) => state.galaxy.galaxyId],

@@ -1,4 +1,4 @@
-import {Equipment, equipmentList} from "./equipment.ts";
+import {Equipment, equipmentList} from "@/features/galaxy/model/equipment.ts";
 import {expect, test} from "vitest";
 
 test("should return equipment list", () => {

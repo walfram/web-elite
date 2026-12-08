@@ -1,4 +1,4 @@
-import {Unit} from "../model/commodities.ts";
+import {Unit} from "@/features/galaxy/model/commodities.ts";
 
 type FormattedUnitProps = {
   value : Unit;

@@ -1,5 +1,5 @@
 import {createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {classicSeed, Seed} from "../model/seed.ts";
+import {classicSeed, Seed} from "@/features/galaxy/model/seed.ts";
 
 type GalaxyState = {
   seed: Seed;

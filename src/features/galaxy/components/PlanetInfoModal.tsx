@@ -1,9 +1,9 @@
-import {Planet} from "../model/classic-elite.ts";
-import PlanetInfoGeneral from "./PlanetInfoGeneral.tsx";
-import PlanetInfoEquipment from "./PlanetInfoEquipment.tsx";
-import PlanetInfoMarket from "./PlanetInfoMarket.tsx";
+import {Planet} from "@/features/galaxy/model/classic-elite.ts";
+import PlanetInfoGeneral from "@/features/galaxy/components/PlanetInfoGeneral.tsx";
+import PlanetInfoEquipment from "@/features/galaxy/components/PlanetInfoEquipment.tsx";
+import PlanetInfoMarket from "@/features/galaxy/components/PlanetInfoMarket.tsx";
 import {useEffect} from "react";
-import "./PlanetInfoModal.css";
+import "@/features/galaxy/components/PlanetInfoModal.css";
 
 export type ActiveTab = "general" | "market" | "equipment";
 

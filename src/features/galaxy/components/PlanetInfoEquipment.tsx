@@ -1,6 +1,6 @@
-import {Planet} from "../model/classic-elite.ts";
-import {equipmentList} from "../model/equipment.ts";
-import FormattedPrice from "./FormattedPrice.tsx";
+import {Planet} from "@/features/galaxy/model/classic-elite.ts";
+import {equipmentList} from "@/features/galaxy/model/equipment.ts";
+import FormattedPrice from "@/features/galaxy/components/FormattedPrice.tsx";
 
 export default function PlanetInfoEquipment({planet} : {planet: Planet}) {
   return (

@@ -1,4 +1,4 @@
-import {classicSeed, nextSeed, Seed, tweakSeed} from "./seed.ts";
+import {classicSeed, nextSeed, Seed, tweakSeed} from "@/features/galaxy/model/seed.ts";
 import {expect, test} from "vitest";
 
 test("should tweak seed", () => {

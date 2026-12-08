@@ -1,5 +1,5 @@
-import {classicSeed} from "./seed.ts";
-import {Planet, galaxy} from "./classic-elite.ts";
+import {classicSeed} from "@/features/galaxy/model/seed.ts";
+import {Planet, galaxy} from "@/features/galaxy/model/classic-elite.ts";
 import {expect, test} from "vitest";
 
 test("should generate classic 1st galaxy", () => {

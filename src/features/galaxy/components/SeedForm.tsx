@@ -1,8 +1,8 @@
-import {formatAsHex} from "../model/helpers.ts";
+import {formatAsHex} from "@/features/galaxy/model/helpers.ts";
 import {ChangeEvent} from "react";
-import {useAppDispatch, useAppSelector} from "../../../app/store.ts";
-import {changeGalaxyId, changeW0, changeW1, changeW2, switchToClassicSeed, switchToRandomSeed} from "../state/galaxySlice.ts";
-import "./SeedForm.css";
+import {useAppDispatch, useAppSelector} from "@/app/store.ts";
+import {changeGalaxyId, changeW0, changeW1, changeW2, switchToClassicSeed, switchToRandomSeed} from "@/features/galaxy/state/galaxySlice.ts";
+import "@/features/galaxy/components/SeedForm.css";
 
 function parseHexSeed(value: string): number | null {
   const trimmed = value.trim();

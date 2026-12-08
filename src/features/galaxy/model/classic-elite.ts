@@ -1,4 +1,4 @@
-import {Seed, tweakSeed} from "./seed.ts";
+import {Seed, tweakSeed} from "@/features/galaxy/model/seed.ts";
 
 // generation code adapted from https://github.com/richcarl/txtelite/blob/master/txtelite.c
 
