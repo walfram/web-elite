@@ -12,16 +12,16 @@ export const Unit = {
 
 export type Unit = (typeof Unit)[keyof typeof Unit];
 
-export type Commodity = Readonly<{
-  basePrice: number;
-  gradient: number;
-  baseQuantity: number;
-  maskByte: number;
-  unit: Unit;
-  name: string;
-  illegal: boolean;
-  onlyBuy: boolean;
-}>;
+export interface Commodity {
+  readonly basePrice: number;
+  readonly gradient: number;
+  readonly baseQuantity: number;
+  readonly maskByte: number;
+  readonly unit: Unit;
+  readonly name: string;
+  readonly illegal: boolean;
+  readonly onlyBuy: boolean;
+}
 
 export function createCommodity(
   basePrice: number,
