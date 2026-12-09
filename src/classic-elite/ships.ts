@@ -1,3 +1,5 @@
+import type {EquipmentKey} from "@/classic-elite/equipment.ts";
+
 export type ShipEra = "classic_1984" | "arcelite_elite_plus";
 
 export type ShipLaserMount = "front" | "aft" | "port" | "starboard";
@@ -28,7 +30,7 @@ export interface Ship {
   readonly max_laser_slots: number;
   readonly max_missiles: number;
   readonly dimensions_m: ShipDimensions;
-  readonly installable_equipment: readonly string[];
+  readonly installable_equipment: readonly EquipmentKey[];
 }
 
 export interface ShipUnitsAndConventions {

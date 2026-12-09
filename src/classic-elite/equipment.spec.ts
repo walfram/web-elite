@@ -1,11 +1,21 @@
 import {Planet} from "@/classic-elite/classic-elite.ts";
 import {availableEquipment, Equipment, equipmentList} from "@/classic-elite/equipment.ts";
 import {expect, test} from "vitest";
+import shipData from "./ships.json";
 
 test("should return equipment list", () => {
   const items: readonly Equipment[] = equipmentList();
   expect(items.length).toBeGreaterThan(0);
 })
+
+test("should include every equipment key referenced by ships", () => {
+  const knownKeys = new Set<string>(equipmentList().map(item => item.key));
+  const shipEquipmentKeys = new Set(
+    shipData.ships.flatMap(ship => ship.installable_equipment)
+  );
+
+  expect([...shipEquipmentKeys].filter(key => !knownKeys.has(key))).toEqual([]);
+});
 
 test("should filter equipment by planet technology level", () => {
   const planet: Planet = {
@@ -26,4 +36,5 @@ test("should filter equipment by planet technology level", () => {
   expect(items.some((item) => item.name === "Fuel")).toBe(true);
   expect(items.some((item) => item.name === "Pulse Laser")).toBe(true);
   expect(items.some((item) => item.name === "Military Laser")).toBe(false);
+  expect(items.some((item) => item.key === "thargoid_laser")).toBe(false);
 });
