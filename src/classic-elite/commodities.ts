@@ -2,7 +2,7 @@
 // code adapted from https://github.com/richcarl/txtelite/blob/master/txtelite.c
 // and https://wiki.alioth.net/index.php/Commodities.plist
 
-import {Planet} from "@/features/galaxy/model/classic-elite.ts";
+import {Planet} from "@/classic-elite/classic-elite.ts";
 
 export const Unit = {
   TONNES: "TONNES",

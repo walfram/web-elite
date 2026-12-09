@@ -1,5 +1,5 @@
-import {Planet} from "@/features/galaxy/model/classic-elite.ts";
-import {availableEquipment, Equipment, equipmentList} from "@/features/galaxy/model/equipment.ts";
+import {Planet} from "@/classic-elite/classic-elite.ts";
+import {availableEquipment, Equipment, equipmentList} from "@/classic-elite/equipment.ts";
 import {expect, test} from "vitest";
 
 test("should return equipment list", () => {

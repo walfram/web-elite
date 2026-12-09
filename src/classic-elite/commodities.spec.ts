@@ -1,5 +1,5 @@
 import {expect, test } from "vitest";
-import {Commodity, commodityList, createCommodity, localMarketOffer, Unit} from "@/features/galaxy/model/commodities.ts";
+import {Commodity, commodityList, createCommodity, localMarketOffer, Unit} from "@/classic-elite/commodities.ts";
 
 const commodity = createCommodity(0x41, -0x03, 0x02, 0x07, Unit.TONNES, "Radioactives");
 

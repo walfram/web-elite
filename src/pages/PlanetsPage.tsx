@@ -1,6 +1,4 @@
-import Planets from "@/features/galaxy/components/Planets.tsx";
-import SeedForm from "@/features/galaxy/components/SeedForm.tsx";
-import "@/pages/Layout.css";
+import {Planets, SeedForm} from "@/features/index.ts";
 
 export default function PlanetsPage() {
   return (

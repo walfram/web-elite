@@ -1,5 +1,3 @@
-import "@/pages/Layout.css";
-
 export default function Home() {
   return (
     <main className="layout-main">

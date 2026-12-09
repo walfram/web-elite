@@ -1,4 +1,4 @@
-import {Seed} from "@/features/galaxy/model/seed.ts";
+import {Seed} from "@/classic-elite/seed.ts";
 
 export function formattedSeed(seed : Seed) : string {
   return `0x${formatSeedWord(seed.w0)},0x${formatSeedWord(seed.w1)},0x${formatSeedWord(seed.w2)}`;

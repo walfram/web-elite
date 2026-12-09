@@ -1,9 +1,9 @@
-import {economyOf, governmentOf, Planet, speciesOf} from "@/features/galaxy/model/classic-elite.ts";
-import {useAppSelector} from "@/app/store.ts";
-import {planetsSelector} from "@/features/galaxy/state/selectors.ts";
+import {economyOf, governmentOf, Planet, speciesOf} from "@/classic-elite/classic-elite.ts";
+import {useAppSelector} from "@/app/hooks.ts";
+import {planetsSelector} from "@/app/state/galaxySelectors.ts";
 import {useState} from "react";
-import PlanetInfoModal, {ActiveTab} from "@/features/galaxy/components/PlanetInfoModal.tsx";
-import "@/features/galaxy/components/Planets.css";
+import PlanetInfoModal, {ActiveTab} from "@/features/planet-modal/PlanetInfoModal.tsx";
+import "@/features/planets/Planets.css";
 
 export default function Planets() {
   const planets = useAppSelector(planetsSelector);

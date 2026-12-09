@@ -51,11 +51,16 @@ npm run preview  # Preview the production build locally
 ## Project structure
 
 - `src/main.tsx` - application entry point
-- `src/app/` - application router and Redux store
+- `src/app/` - application router, shared Redux state/store, and typed Redux hooks
 - `src/pages/` - page-level layout components
-- `src/features/galaxy/components/` - galaxy UI components and styles
-- `src/features/galaxy/model/` - seed, galaxy, market, and equipment logic with unit tests
-- `src/features/galaxy/state/` - galaxy Redux slice and selectors
+- `src/features/index.ts` - public exports for feature UI
+- `src/features/planets/` - planet UI and Redux state
+- `src/features/planet-modal/` - planet detail modal and its sections
+- `src/features/seed-form/` - seed and galaxy selection form
+- `src/features/galaxy-map/` - responsive galaxy map
+- `src/features/formatting/` - shared value-formatting components
+- `src/classic-elite/` - Classic Elite domain logic and data with unit tests
+- `src/styles/` - global and shared layout styles
 
 ## Current status
 

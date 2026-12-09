@@ -5,6 +5,7 @@ import {Provider} from "react-redux";
 import {router} from "@/app/router.tsx";
 import {store} from "@/app/store.ts";
 import "@/styles/global.css";
+import "@/styles/layout.css";
 
 
 const root = ReactDOM.createRoot(
