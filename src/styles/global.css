@@ -61,6 +61,22 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+select {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--button-border);
+  border-radius: 0.4rem;
+  background: var(--button-background);
+  color: var(--button-text);
+  line-height: 1.25;
+}
+
+select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--focus-ring) 35%, transparent);
+  outline-offset: 2px;
+}
+
 button:disabled {
   opacity: 0.55;
   cursor: not-allowed;

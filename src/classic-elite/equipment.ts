@@ -55,6 +55,10 @@ export function equipmentList(): readonly Equipment[] {
   return items;
 }
 
+export function isEquipmentKey(value: string): value is EquipmentKey {
+  return items.some(item => item.key === value);
+}
+
 export function availableEquipment(planet: Planet): readonly PurchasableEquipment[] {
   return items.filter((eq): eq is PurchasableEquipment =>
     eq.minTechLevel !== null &&

@@ -1,4 +1,6 @@
+import {isEquipmentKey} from "@/classic-elite/equipment.ts";
 import type {EquipmentKey} from "@/classic-elite/equipment.ts";
+import shipData from "./ships.json";
 
 export type ShipEra = "classic_1984" | "arcelite_elite_plus";
 
@@ -52,3 +54,45 @@ export interface ShipDataset {
   readonly units_and_conventions: ShipUnitsAndConventions;
   readonly ships: readonly Ship[];
 }
+
+function isShipEra(value: string): value is ShipEra {
+  return value === "classic_1984" || value === "arcelite_elite_plus";
+}
+
+function isShipLaserMount(value: string): value is ShipLaserMount {
+  return value === "front" || value === "aft" || value === "port" || value === "starboard";
+}
+
+function toShip(ship: typeof shipData.ships[number]): Ship {
+  if (!isShipEra(ship.era)) {
+    throw new Error(`Unknown ship era "${ship.era}" for "${ship.name}".`);
+  }
+
+  const laser_mounts = ship.laser_mounts.map(mount => {
+    if (!isShipLaserMount(mount)) {
+      throw new Error(`Unknown laser mount "${mount}" for "${ship.name}".`);
+    }
+
+    return mount;
+  });
+
+  const installable_equipment = ship.installable_equipment.map(key => {
+    if (!isEquipmentKey(key)) {
+      throw new Error(`Unknown equipment key "${key}" for "${ship.name}".`);
+    }
+
+    return key;
+  });
+
+  return {
+    ...ship,
+    era: ship.era,
+    laser_mounts,
+    installable_equipment
+  };
+}
+
+export const shipDataset: ShipDataset = Object.freeze({
+  ...shipData,
+  ships: Object.freeze(shipData.ships.map(toShip))
+});

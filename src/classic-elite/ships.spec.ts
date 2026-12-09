@@ -1,8 +1,8 @@
 import {expect, test} from "vitest";
-import shipData from "./ships.json";
+import {shipDataset} from "@/classic-elite/ships.ts";
 
 test("reads the Cobra Mk.3 data from ships.json", () => {
-  const cobra = shipData.ships.find(ship => ship.name === "Cobra Mk.3");
+  const cobra = shipDataset.ships.find(ship => ship.name === "Cobra Mk.3");
 
   expect(cobra).toMatchObject({
     name: "Cobra Mk.3",
