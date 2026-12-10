@@ -1,0 +1,63 @@
+.management-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  gap: 1rem;
+}
+
+.management-panel {
+  min-width: 0;
+  min-height: 60vh;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid;
+  border-radius: 0.75rem;
+}
+
+.management-panel h2 {
+  margin-top: 0;
+}
+
+.management-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.management-field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.management-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.management-primary {
+  border-color: #334155;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.management-secondary {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+@media (max-width: 48rem) {
+  .management-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .management-panel {
+    min-height: 15rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .management-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

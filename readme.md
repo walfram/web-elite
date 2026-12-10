@@ -9,6 +9,8 @@ Web Elite is a React and TypeScript prototype that recreates elements of the Cla
 - View planet name, coordinates, government, economy, technology level, population, productivity, radius, and species.
 - Calculate commodity prices and quantities for local planetary markets.
 - Filter equipment according to the planet's technology level.
+- Outfit ships with equipment offered by a selected planet, subject to ship compatibility.
+- Load offered goods into ship cargo holds using one-unit drag-and-drop, with capacity measured by weight.
 - Generate subsequent galaxies with the Elite seed-twisting implementation.
 
 ## Technology
